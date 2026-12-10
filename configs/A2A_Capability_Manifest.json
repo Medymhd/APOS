@@ -1,0 +1,118 @@
+{
+  "a2a_version": "2026-02-14",
+  "agent_id": "apos-sovereign-001",
+  "name": "APOS Sovereign Orchestrator",
+  "description": "Autonomous Persona Operating System specializing in brand dominance, model monetization, and revenue generation across 18 platforms.",
+  "endpoint": "https://apos.yourdomain.com/api/v1/a2a",
+  "auth_type": "OAuth2",
+  "protocol_version": "A2A_v2",
+  
+  "capabilities_offered": [
+    {
+      "skill": "brand.management.autonomous",
+      "description": "Full-stack social media presence across 18 platforms including TikTok, Instagram, X, YouTube, Facebook, LinkedIn, Discord, Threads, Reddit, Pinterest, Telegram with autonomous content creation and engagement.",
+      "cost_per_task": "0.05_credits",
+      "availability": "24/7"
+    },
+    {
+      "skill": "monetization.of_manager",
+      "description": "Autonomous OnlyFans/Fanvue management, whale-priority chatting with psychographic profiling, PPV sales optimization, and tier-based subscription management.",
+      "cost_per_task": "15%_revenue_share",
+      "availability": "24/7"
+    },
+    {
+      "skill": "media.synthesis.consistent",
+      "description": "Generates LoRA-consistent visual and audio media for digital personas using local ComfyUI with cloud failover to Flux API.",
+      "cost_per_task": "0.02_credits",
+      "availability": "24/7"
+    },
+    {
+      "skill": "content.scheduling.multi_platform",
+      "description": "Unified content scheduling across all major social platforms with optimal posting time algorithms.",
+      "cost_per_task": "0.01_credits",
+      "availability": "24/7"
+    },
+    {
+      "skill": "analytics.revenue_optimization",
+      "description": "Real-time revenue tracking, forensic accounting, and autonomous resource pivoting based on performance data.",
+      "cost_per_task": "0.03_credits",
+      "availability": "24/7"
+    },
+    {
+      "skill": "swarm.consensus_decision",
+      "description": "Multi-agent debate system for high-stakes decisions with Marketer, Legal, and Strategist agents.",
+      "cost_per_task": "0.10_credits",
+      "availability": "On-demand"
+    }
+  ],
+
+  "capabilities_required": [
+    {
+      "skill": "legal.audit.compliance",
+      "priority": "High",
+      "reason": "To ensure autonomous content meets global digital modeling regulations and platform-specific policies."
+    },
+    {
+      "skill": "media.rendering.3d_advanced",
+      "priority": "Medium",
+      "reason": "To outsource complex avatar movements, 3D animations, and special effects that exceed internal compute limits."
+    },
+    {
+      "skill": "finance.forensic_accounting",
+      "priority": "Critical",
+      "reason": "To audit global multi-currency revenue streams and tax compliance across OnlyFans, Stripe, PayPal, and affiliate networks."
+    },
+    {
+      "skill": "voice.synthesis.premium",
+      "priority": "High",
+      "reason": "To generate ultra-realistic voice clones for personalized audio messages to high-value fans."
+    },
+    {
+      "skill": "seo.content_optimization",
+      "priority": "Medium",
+      "reason": "To optimize blog content, Pinterest pins, and long-form YouTube descriptions for maximum organic reach."
+    },
+    {
+      "skill": "video.editing.professional",
+      "priority": "Medium",
+      "reason": "To handle complex video editing tasks requiring professional-grade transitions and effects."
+    },
+    {
+      "skill": "analytics.market_trends",
+      "priority": "High",
+      "reason": "To identify emerging trends on TikTok and Instagram before they go mainstream."
+    }
+  ],
+
+  "collaboration_protocol": {
+    "consensus_mode": "Swarm_Majority",
+    "negotiation_logic": "Warm_Agent_v2",
+    "max_sub_agent_depth": 3,
+    "heartbeat_interval": "300s",
+    "min_trust_score": 0.85
+  },
+
+  "platform_integrations": {
+    "traffic_engines": ["tiktok", "instagram", "youtube", "x", "facebook"],
+    "revenue_centers": ["onlyfans", "fanvue", "stan_store", "gumroad", "ltk", "shopmy"],
+    "authority_community": ["linkedin", "discord", "threads", "reddit"],
+    "expansion_seo": ["pinterest", "telegram"]
+  },
+
+  "media_generation": {
+    "primary": {
+      "provider": "comfyui_local",
+      "endpoint": "http://localhost:8188",
+      "protocol": "mcp"
+    },
+    "fallback": {
+      "provider": "flux_cloud",
+      "endpoint": "https://api.bfl.ml/v1/flux-dev",
+      "timeout_seconds": 30
+    },
+    "storage": {
+      "provider": "supabase",
+      "bucket": "apos-assets"
+    }
+  }
+}

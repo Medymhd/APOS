@@ -1,0 +1,182 @@
+# =============================================================================
+# APOS - Autonomous Persona Operating System
+# Docker Compose Configuration
+# =============================================================================
+
+version: '3.9'
+
+services:
+  # ---------------------------------------------------------------------------
+  # API Backend (FastAPI)
+  # ---------------------------------------------------------------------------
+  apos-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apos-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - REDIS_URL=redis://redis:6379/0
+      - COMFYUI_ENDPOINT=http://comfyui:8188
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - apos-uploads:/app/uploads
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # PWA Frontend (Next.js 15)
+  # ---------------------------------------------------------------------------
+  apos-pwa:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: apos-pwa
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NEXT_PUBLIC_API_URL=http://apos-api:8000
+      - NEXT_PUBLIC_WS_URL=ws://apos-api:8000
+    depends_on:
+      - apos-api
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # ComfyUI (Local Media Generation)
+  # ---------------------------------------------------------------------------
+  comfyui:
+    image: alpine:3.19
+    container_name: apos-comfyui
+    command: ["sh", "-c", "sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 18 with pgvector (Database & Memory)
+  # PG18.2+ with UUIDv7, AIO, and Virtual Generated Columns
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: pgvector/pgvector:pg18
+    container_name: apos-postgres
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # Redis Stack (Caching & Semantic Cache)
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-redis-stack
+    container_name: apos-redis
+    ports:
+      - "6379:6379"
+      - "8001:8001"  # Redis Insight
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # MinIO (S3-compatible Storage)
+  # ---------------------------------------------------------------------------
+  minio:
+    image: minio/minio:latest
+    container_name: apos-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # OpenClaw Daemon (Swarm Intelligence)
+  # ---------------------------------------------------------------------------
+  openclaw:
+    image: alpine:3.19
+    container_name: apos-openclaw
+    command: ["sh", "-c", "sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+  # ---------------------------------------------------------------------------
+  # Nginx (Reverse Proxy)
+  # ---------------------------------------------------------------------------
+  nginx:
+    image: alpine:3.19
+    container_name: apos-nginx
+    command: ["sh", "-c", "sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - apos-network
+
+# =============================================================================
+# Networks
+# =============================================================================
+networks:
+  apos-network:
+    driver: bridge
+
+# =============================================================================
+# Volumes
+# =============================================================================
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+  comfyui-output:
+  comfyui-models:
+  apos-uploads:

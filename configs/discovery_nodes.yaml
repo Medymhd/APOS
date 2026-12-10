@@ -1,0 +1,148 @@
+# APOS Global Agent Discovery Registry Configuration
+# Version: 2026.1.0 (A2A Protocol Compliant)
+
+discovery_settings:
+  auto_register: true
+  heartbeat_interval: 300s  # Keep APOS "Visible" to the network
+  min_trust_score: 0.85     # Only hire agents with high ratings
+  max_response_time: 30s     # Maximum wait time for agent response
+  retry_attempts: 3          # Number of retry attempts for failed requests
+
+primary_registries:
+  - name: "Agentverse (Fetch.ai)"
+    endpoint: "https://api.agentverse.ai/v1/search"
+    role: "Marketplace"
+    description: "Main hub for finding 'Whale-Priority' chat agents and influencer marketing specialists."
+    auth_mode: "ASI_API_KEY"
+    api_key_env: "AGENTVERSE_API_KEY"
+    capabilities:
+      - "chat_automation"
+      - "influencer_marketing"
+      - "audience_analysis"
+      - "sentiment_tracking"
+    rate_limit: 1000  # requests per hour
+
+  - name: "AAIF Global Directory (Linux Foundation)"
+    endpoint: "https://registry.agentic-ai.foundation/v1/discovery"
+    role: "Standardization"
+    description: "The official directory for high-reliability legal, finance, and security agents."
+    protocol: "A2A_v2"
+    auth_mode: "OAuth2"
+    api_key_env: "AAIF_API_KEY"
+    capabilities:
+      - "legal_compliance"
+      - "forensic_accounting"
+      - "security_audit"
+      - "contract_review"
+    rate_limit: 500
+
+  - name: "MCP Public Tool Registry"
+    endpoint: "https://mcp-servers.org/api/v1/discovery"
+    role: "Skill_Acquisition"
+    description: "For finding 'USB-C' style tools (like specific bank scrapers or niche social API hooks)."
+    auth_mode: "API_KEY"
+    api_key_env: "MCP_REGISTRY_KEY"
+    capabilities:
+      - "api_integration"
+      - "data_scraping"
+      - "webhooks"
+      - "custom_tools"
+    rate_limit: 2000
+
+  - name: "OpenAI Agent Directory"
+    endpoint: "https://api.openai.com/v1/agents"
+    role: "Premium_Agents"
+    description: "Access to GPT-powered specialized agents for complex reasoning tasks."
+    auth_mode: "OpenAI_API_Key"
+    api_key_env: "OPENAI_API_KEY"
+    capabilities:
+      - "advanced_reasoning"
+      - "code_generation"
+      - "content_creation"
+      - "data_analysis"
+    rate_limit: 500
+
+  - name: "Anthropic Claude Agents"
+    endpoint: "https://api.anthropic.com/v1/agents"
+    role: "Premium_Agents"
+    description: "Access to Claude-powered agents for nuanced analysis and writing."
+    auth_mode: "Anthropic_API_Key"
+    api_key_env: "ANTHROPIC_API_KEY"
+    capabilities:
+      - "complex_analysis"
+      - "long_form_writing"
+      - "ethical_reasoning"
+      - "research"
+    rate_limit: 500
+
+  - name: "Local Sovereign Mesh"
+    endpoint: "http://localhost:8080/well-known/agent-card.json"
+    role: "Internal_Swarm"
+    description: "The private endpoint for APOS to communicate with its own internal sub-agents."
+    auth_mode: "None"
+    capabilities:
+      - "internal_debate"
+      - "consensus_building"
+      - "role_playing"
+    rate_limit: 10000
+
+hiring_preferences:
+  default_negotiator: "Warm_Agent_v2"
+  max_hourly_rate_credits: 5.0
+  preferred_payment_methods: 
+    - "ASI"
+    - "Stripe_Agent_Connect"
+  negotiation_terms:
+    - "volume_discount_threshold": 50
+    - "volume_discount_percentage": 10
+    - "sample_request_enabled": true
+    - "sample_task_duration": "2_seconds"
+
+skill_priority_mapping:
+  legal.audit.compliance:
+    preferred_registry: "AAIF Global Directory"
+    max_budget: 2.0
+    urgency: "high"
+
+  finance.forensic_accounting:
+    preferred_registry: "AAIF Global Directory"
+    max_budget: 3.0
+    urgency: "critical"
+
+  media.rendering.3d_advanced:
+    preferred_registry: "Agentverse"
+    max_budget: 1.5
+    urgency: "medium"
+
+  voice.synthesis.premium:
+    preferred_registry: "OpenAI Agent Directory"
+    max_budget: 1.0
+    urgency: "high"
+
+  seo.content_optimization:
+    preferred_registry: "MCP Public Tool Registry"
+    max_budget: 0.5
+    urgency: "medium"
+
+  video.editing.professional:
+    preferred_registry: "Agentverse"
+    max_budget: 2.0
+    urgency: "medium"
+
+  analytics.market_trends:
+    preferred_registry: "Agentverse"
+    max_budget: 0.8
+    urgency: "high"
+
+fallback_strategy:
+  primary_failure_timeout: 30s
+  fallback_registry_order:
+    - "Local Sovereign Mesh"
+    - "Agentverse"
+    - "MCP Public Tool Registry"
+
+agent_evaluation_criteria:
+  trust_score_weight: 0.4
+  response_time_weight: 0.2
+  cost_weight: 0.2
+  capability_match_weight: 0.2
